@@ -1,0 +1,49 @@
+{
+  "sources": [
+    {
+      "source_id": "LBL-NSCLC-RET-EMA-2026",
+      "version_id": "ver-ret-lbl-1",
+      "source_class": "LBL",
+      "therapy_area": "NSCLC",
+      "geography": "EU / EMA",
+      "audience": ["HCP", "Internal"],
+      "text_file": "LBL-NSCLC-RET-EMA-2026.txt"
+    },
+    {
+      "source_id": "LBL-NSCLC-TEST-EMA-2026",
+      "version_id": "ver-test-lbl-1",
+      "source_class": "LBL",
+      "therapy_area": "NSCLC",
+      "geography": "EU / EMA",
+      "audience": ["HCP", "Internal"],
+      "text_file": "LBL-NSCLC-TEST-EMA-2026.txt"
+    },
+    {
+      "source_id": "SOP-MED-NSCLC-RET-2026",
+      "version_id": "ver-ret-sop-1",
+      "source_class": "SOP-MED",
+      "therapy_area": "NSCLC",
+      "geography": "EU / EMA",
+      "audience": ["HCP", "Internal"],
+      "text_file": "SOP-MED-NSCLC-RET-2026.txt"
+    },
+    {
+      "source_id": "DOC-CSR-NSCLC-RET-2026",
+      "version_id": "ver-ret-csr-1",
+      "source_class": "DOC-CSR",
+      "therapy_area": "NSCLC",
+      "geography": "EU / EMA",
+      "audience": ["Internal"],
+      "text_file": "DOC-CSR-NSCLC-RET-2026.txt"
+    },
+    {
+      "source_id": "DOC-CSR-NSCLC-TEST-2026",
+      "version_id": "ver-test-csr-1",
+      "source_class": "DOC-CSR",
+      "therapy_area": "NSCLC",
+      "geography": "EU / EMA",
+      "audience": ["Internal"],
+      "text_file": "DOC-CSR-NSCLC-TEST-2026.txt"
+    }
+  ]
+}

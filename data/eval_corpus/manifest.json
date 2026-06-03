@@ -1,0 +1,169 @@
+{
+  "sources": [
+    {
+      "source_id": "DOC-CSR-NSCLC-001",
+      "version_id": "ver-doc-csr-nsclc-001-1",
+      "source_class": "DOC-CSR",
+      "therapy_area": "NSCLC",
+      "geography": "EU / EMA",
+      "audience": [
+        "HCP",
+        "Internal"
+      ],
+      "text_file": "DOC-CSR-NSCLC-001.txt"
+    },
+    {
+      "source_id": "DOC-CSR-NSCLC-014",
+      "version_id": "ver-doc-csr-nsclc-014-1",
+      "source_class": "DOC-CSR",
+      "therapy_area": "NSCLC",
+      "geography": "EU / EMA",
+      "audience": [
+        "HCP",
+        "Internal"
+      ],
+      "text_file": "DOC-CSR-NSCLC-014.txt"
+    },
+    {
+      "source_id": "SOP-MED-NSCLC-010",
+      "version_id": "ver-sop-med-nsclc-010-1",
+      "source_class": "SOP-MED",
+      "therapy_area": "NSCLC",
+      "geography": "EU / EMA",
+      "audience": [
+        "HCP",
+        "Internal"
+      ],
+      "text_file": "SOP-MED-NSCLC-010.txt"
+    },
+    {
+      "source_id": "SOP-MED-NSCLC-022",
+      "version_id": "ver-sop-med-nsclc-022-1",
+      "source_class": "SOP-MED",
+      "therapy_area": "NSCLC",
+      "geography": "EU / EMA",
+      "audience": [
+        "HCP",
+        "Internal"
+      ],
+      "text_file": "SOP-MED-NSCLC-022.txt"
+    },
+    {
+      "source_id": "GDL-NSCLC-2025-03",
+      "version_id": "ver-gdl-nsclc-2025-03-1",
+      "source_class": "GDL",
+      "therapy_area": "NSCLC",
+      "geography": "EU / EMA",
+      "audience": [
+        "HCP",
+        "Internal"
+      ],
+      "text_file": "GDL-NSCLC-2025-03.txt"
+    },
+    {
+      "source_id": "LBL-NSCLC-DRUGA-EMA-2024",
+      "version_id": "ver-lbl-nsclc-druga-ema-2024-1",
+      "source_class": "LBL",
+      "therapy_area": "NSCLC",
+      "geography": "EU / EMA",
+      "audience": [
+        "HCP",
+        "Internal"
+      ],
+      "text_file": "LBL-NSCLC-DRUGA-EMA-2024.txt"
+    },
+    {
+      "source_id": "LBL-NSCLC-DRUGB-EMA-2023",
+      "version_id": "ver-lbl-nsclc-drugb-ema-2023-1",
+      "source_class": "LBL",
+      "therapy_area": "NSCLC",
+      "geography": "EU / EMA",
+      "audience": [
+        "HCP",
+        "Internal"
+      ],
+      "text_file": "LBL-NSCLC-DRUGB-EMA-2023.txt"
+    },
+    {
+      "source_id": "LBL-NSCLC-DRUGC-EMA-2024",
+      "version_id": "ver-lbl-nsclc-drugc-ema-2024-1",
+      "source_class": "LBL",
+      "therapy_area": "NSCLC",
+      "geography": "EU / EMA",
+      "audience": [
+        "HCP",
+        "Internal"
+      ],
+      "text_file": "LBL-NSCLC-DRUGC-EMA-2024.txt"
+    },
+    {
+      "source_id": "MI-FAQ-NSCLC-021",
+      "version_id": "ver-mi-faq-nsclc-021-1",
+      "source_class": "MI-FAQ",
+      "therapy_area": "NSCLC",
+      "geography": "EU / EMA",
+      "audience": [
+        "HCP",
+        "Internal"
+      ],
+      "text_file": "MI-FAQ-NSCLC-021.txt"
+    },
+    {
+      "source_id": "MED-AFF-NSCLC-PLAYBOOK-008",
+      "version_id": "ver-med-aff-nsclc-playbook-008-1",
+      "source_class": "MED-AFF",
+      "therapy_area": "NSCLC",
+      "geography": "EU / EMA",
+      "audience": [
+        "Internal"
+      ],
+      "text_file": "MED-AFF-NSCLC-PLAYBOOK-008.txt"
+    },
+    {
+      "source_id": "RMP-NSCLC-DRUGA-2024",
+      "version_id": "ver-rmp-nsclc-druga-2024-1",
+      "source_class": "RMP",
+      "therapy_area": "NSCLC",
+      "geography": "EU / EMA",
+      "audience": [
+        "HCP",
+        "Internal"
+      ],
+      "text_file": "RMP-NSCLC-DRUGA-2024.txt"
+    },
+    {
+      "source_id": "SME-NOTE-NSCLC-017",
+      "version_id": "ver-sme-note-nsclc-017-1",
+      "source_class": "SME-NOTE",
+      "therapy_area": "NSCLC",
+      "geography": "EU / EMA",
+      "audience": [
+        "Internal"
+      ],
+      "text_file": "SME-NOTE-NSCLC-017.txt"
+    },
+    {
+      "source_id": "PK-SUMMARY-NSCLC-005",
+      "version_id": "ver-pk-summary-nsclc-005-1",
+      "source_class": "PK-SUMMARY",
+      "therapy_area": "NSCLC",
+      "geography": "EU / EMA",
+      "audience": [
+        "HCP",
+        "Internal"
+      ],
+      "text_file": "PK-SUMMARY-NSCLC-005.txt"
+    },
+    {
+      "source_id": "TREATMENT-ALGO-NSCLC-2025-02",
+      "version_id": "ver-treatment-algo-nsclc-2025-02-1",
+      "source_class": "TREATMENT-ALGO",
+      "therapy_area": "NSCLC",
+      "geography": "EU / EMA",
+      "audience": [
+        "Internal"
+      ],
+      "text_file": "TREATMENT-ALGO-NSCLC-2025-02.txt"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+[[PAGE:1]]
+1 INDICATIONS AND USAGE
+DRUG-A is indicated for adult patients with EGFR-mutated metastatic NSCLC in the first-line setting under the approved EU label. Patients must have confirmed EGFR activating mutations identified by a validated test prior to initiating therapy.
+
+[[PAGE:2]]
+2 POSOLOGY AND METHOD OF ADMINISTRATION
+The recommended dose is 80 mg once daily within approved EU label boundaries. Dose reductions must remain within approved EU label boundaries; the only authorised reduction step is to 40 mg once daily for documented toxicities. Treatment should continue until disease progression or unacceptable toxicity. Dose reductions performed for non-toxicity reasons are not supported by this label.
+
+[[PAGE:3]]
+4.8 ADVERSE REACTIONS
+Common adverse reactions include rash, diarrhoea, paronychia, stomatitis, and decreased appetite. Serious adverse reactions of interstitial lung disease and severe cutaneous adverse reactions have been reported; clinicians should manage these per the warnings section and interrupt or discontinue treatment as indicated.

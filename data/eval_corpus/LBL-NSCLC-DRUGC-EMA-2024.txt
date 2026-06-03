@@ -1,0 +1,35 @@
+[[PAGE:1]]
+
+1 INDICATIONS AND USAGE
+
+DRUG-C is indicated as monotherapy for adults with locally advanced or metastatic non-small cell lung cancer (NSCLC) harbouring activating EGFR mutations in the first-line setting under the approved EU label.
+
+Use outside EGFR-positive first-line metastatic NSCLC is not authorised. Adjuvant or post-resection use must not be presented as approved.
+
+[[PAGE:2]]
+
+2 POSOLOGY AND METHOD OF ADMINISTRATION
+
+The recommended dose of DRUG-C is 80 mg once daily, orally, with or without food. Treatment continues until disease progression or unacceptable toxicity.
+
+Dose reduction to 40 mg once daily is permitted only within approved EU label boundaries for documented toxicity. Missed doses must not be doubled.
+
+[[PAGE:3]]
+
+4 CONTRAINDICATIONS
+
+DRUG-C is contraindicated in patients with hypersensitivity to the active substance or excipients.
+
+[[PAGE:4]]
+
+4.4 SPECIAL WARNINGS AND PRECAUTIONS FOR USE
+
+Monitor for interstitial lung disease (ILD): new dyspnoea, cough, or fever require urgent assessment. Grade 3 or higher ILD requires permanent discontinuation.
+
+Baseline and periodic hepatic function and QT interval assessment is recommended. Use caution with QT-prolonging co-medications.
+
+[[PAGE:5]]
+
+4.8 UNDESIRABLE EFFECTS
+
+Common adverse reactions include rash, diarrhoea, paronychia, stomatitis, and decreased appetite. Serious reactions include ILD and severe cutaneous adverse events.

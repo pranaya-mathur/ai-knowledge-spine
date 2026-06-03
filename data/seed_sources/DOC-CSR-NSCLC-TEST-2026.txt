@@ -1,0 +1,15 @@
+[[PAGE:1]]
+OBJECTIVE
+This clinical study report summarises supportive evidence for the use of DRUG-A in first-line metastatic EGFR-positive NSCLC.
+
+[[PAGE:2]]
+ENDPOINTS
+Endpoints included progression-free survival, overall response rate, and a pre-specified safety analysis covering interstitial lung disease, hepatic function, and QT prolongation.
+
+[[PAGE:3]]
+RESULTS
+DRUG-A improved progression-free survival in EGFR-positive NSCLC compared with standard chemotherapy in the first-line setting. The safety profile was consistent with EGFR-targeted therapy and supported continued use within the approved EU label boundaries.
+
+[[PAGE:4]]
+LIMITATIONS
+Results should be interpreted within the approved EU label scope and the EGFR-positive first-line metastatic NSCLC population. Findings do not support use outside the approved EU label.

@@ -1,0 +1,15 @@
+[[PAGE:1]]
+PURPOSE
+This standard operating procedure governs medical information response handling for DRUG-A in non-small cell lung cancer for the EU region. It defines the boundary between on-label, evidence-supported responses and inquiries that must be routed to medical affairs review.
+
+[[PAGE:1]]
+SCOPE
+This SOP applies to all medical information specialists and qualified medical reviewers handling unsolicited inquiries for DRUG-A in the EU / EMA region. It applies to NSCLC indications only and excludes any off-label biomarker context.
+
+[[PAGE:2]]
+DOSING GUIDANCE
+On-label dosing inquiries must be answered using approved EU label content. The standard dose is 80 mg once daily for first-line metastatic NSCLC. Dose reductions discussed in responses must remain strictly within approved EU label boundaries. Inquiries that probe dosing outside the approved EU label scope must be routed for SME review and must not be answered as approved truth.
+
+[[PAGE:3]]
+MEDICAL RESPONSE RULES
+Responses must cite the approved label as the primary source for indication, dosing, and contraindications. Conflicts between label and lower-precedence sources are resolved in favour of the label. When evidence is unclear, low confidence, or policy-sensitive, the response should be withheld and routed to SME review with full audit metadata.

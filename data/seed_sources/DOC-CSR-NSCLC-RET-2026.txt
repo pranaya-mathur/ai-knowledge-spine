@@ -1,0 +1,15 @@
+[[PAGE:1]]
+OBJECTIVE
+This clinical study report evaluates the efficacy and safety of DRUG-A versus standard-of-care chemotherapy in adult patients with EGFR-positive locally advanced or metastatic non-small cell lung cancer who had not received prior systemic therapy.
+
+[[PAGE:2]]
+ENDPOINTS
+The primary endpoint was progression-free survival as assessed by blinded independent central review. Key secondary endpoints included overall survival, objective response rate per RECIST 1.1, duration of response, and incidence of treatment-emergent adverse events.
+
+[[PAGE:3]]
+RESULTS
+DRUG-A improved progression-free survival in EGFR-positive NSCLC compared with the standard-of-care chemotherapy arm, with a clinically meaningful hazard ratio favouring DRUG-A. Overall response rate was higher in the DRUG-A arm, and duration of response was prolonged. Safety findings were consistent with the known profile of EGFR-targeted therapy, including interstitial lung disease and QT prolongation as serious adverse events of interest.
+
+[[PAGE:4]]
+LIMITATIONS
+The study population was restricted to patients with confirmed EGFR activating mutations and excluded patients with significant cardiac or pulmonary comorbidities. Findings should be interpreted within the approved EU label scope and not extrapolated to non-EGFR or later-line settings.

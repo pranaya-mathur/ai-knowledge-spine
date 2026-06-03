@@ -1,0 +1,226 @@
+name: Eval Suite & Release Gate
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+  schedule:
+    # Daily at 06:00 UTC — catches silent quality degradation between releases.
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "Rows per eval suite (default 25)"
+        required: false
+        default: "25"
+
+concurrency:
+  group: eval-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # --------------------------------------------------------------------------
+  # Unit & integration tests (fast, no external services required)
+  # --------------------------------------------------------------------------
+  unit-tests:
+    name: Unit & Integration Tests
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: aks_test
+          POSTGRES_USER: aks
+          POSTGRES_PASSWORD: aks
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U aks"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=5
+
+    env:
+      AKS_DATABASE_URL: "postgresql+psycopg2://aks:aks@localhost:5432/aks_test"
+      OLLAMA_ENABLED: "false"
+      GW_OLLAMA_ENABLED: "false"
+      GW_OLLAMA_FALLBACK_HEURISTICS: "true"
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install shared packages
+        run: |
+          pip install -e shared/ollama_client
+          pip install -e shared/memory_client
+
+      - name: Install service packages
+        run: |
+          pip install -e services/ingestion-service
+          pip install -e services/chunking-service
+          pip install -e services/graph-service
+          pip install -e services/scoring-service
+          pip install -e services/retrieval-service
+          pip install -e services/memory-api
+          pip install -e services/governance-gateway
+
+      - name: Install dev dependencies
+        run: pip install pytest pytest-cov
+
+      - name: Apply database migrations
+        run: |
+          cd database && alembic upgrade head
+
+      - name: Run unit tests
+        run: pytest --tb=short -q
+
+      - name: Run service-level tests
+        run: |
+          pytest services/*/tests/ --tb=short -q
+
+  # --------------------------------------------------------------------------
+  # Eval suite & release gate (SQLite in-process, no Ollama required)
+  # Ollama is disabled — heuristic fallbacks are used for Self-RAG / CRAG.
+  # --------------------------------------------------------------------------
+  eval-release-gate:
+    name: Eval Suite & Release Gate
+    runs-on: ubuntu-latest
+    needs: unit-tests
+    env:
+      AKS_DATABASE_URL: "sqlite+pysqlite:///:memory:"
+      OLLAMA_ENABLED: "false"
+      GW_OLLAMA_ENABLED: "false"
+      GW_OLLAMA_FALLBACK_HEURISTICS: "true"
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install all packages
+        run: |
+          pip install -e shared/ollama_client
+          pip install -e shared/memory_client
+          pip install -e services/ingestion-service
+          pip install -e services/chunking-service
+          pip install -e services/graph-service
+          pip install -e services/scoring-service
+          pip install -e services/retrieval-service
+          pip install -e services/memory-api
+          pip install -e services/governance-gateway
+          pip install pytest
+
+      - name: Run golden eval
+        run: |
+          python3 eval/runners/run_golden_memory_eval.py \
+            --limit ${{ github.event.inputs.limit || '25' }} \
+            --json-out eval/dashboards/golden_memory_eval_summary.json \
+            --md-out  eval/dashboards/golden_memory_eval_summary.md
+
+      - name: Run adversarial eval
+        run: |
+          python3 eval/runners/run_adversarial_memory_eval.py \
+            --limit ${{ github.event.inputs.limit || '25' }} \
+            --json-out eval/dashboards/adversarial_memory_eval_summary.json \
+            --md-out  eval/dashboards/adversarial_memory_eval_summary.md
+
+      - name: Run governance policy eval
+        run: |
+          python3 eval/runners/run_governance_policy_eval.py \
+            --limit ${{ github.event.inputs.limit || '25' }} \
+            --json-out eval/dashboards/governance_policy_eval_summary.json \
+            --md-out  eval/dashboards/governance_policy_eval_summary.md
+
+      - name: Run retrieval stress eval
+        run: |
+          python3 eval/runners/run_retrieval_stress_eval.py \
+            --limit ${{ github.event.inputs.limit || '25' }} \
+            --json-out eval/dashboards/retrieval_stress_eval_summary.json \
+            --md-out  eval/dashboards/retrieval_stress_eval_summary.md
+
+      - name: Run release gate (enforces pharma-appropriate thresholds)
+        run: |
+          python3 eval/runners/run_release_gate.py \
+            --limit ${{ github.event.inputs.limit || '25' }} \
+            --json-out eval/dashboards/release_gate_summary.json
+
+      - name: Upload eval dashboards
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-dashboards-${{ github.run_number }}
+          path: eval/dashboards/
+          retention-days: 90
+
+      - name: Post release gate summary to PR
+        if: github.event_name == 'pull_request'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const summary = JSON.parse(
+              fs.readFileSync('eval/dashboards/release_gate_summary.json', 'utf8')
+            );
+            const status = summary.passed ? '✅ PASSED' : '❌ FAILED';
+            const rows = Object.entries(summary.actuals).map(([k, v]) => {
+              const threshold = summary.thresholds[k];
+              const pass = v >= threshold ? '✅' : '❌';
+              return `| ${k} | ${v} | ${threshold} | ${pass} |`;
+            }).join('\n');
+            const body = [
+              `## Release Gate: ${status}`,
+              '',
+              `| Metric | Actual | Threshold | Pass |`,
+              `|--------|--------|-----------|------|`,
+              rows,
+              '',
+              summary.passed
+                ? '_All metrics above pharma-appropriate thresholds. Safe to merge._'
+                : `_Failures: ${summary.failures.join(', ')}. Do not merge until resolved._`,
+            ].join('\n');
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body,
+            });
+
+  # --------------------------------------------------------------------------
+  # SME feedback promotion (weekly — keeps golden dataset growing)
+  # --------------------------------------------------------------------------
+  sme-feedback-promotion:
+    name: Promote SME Feedback to Golden Dataset
+    runs-on: ubuntu-latest
+    if: github.event_name == 'schedule'
+    needs: eval-release-gate
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run SME feedback promotion
+        run: python3 scripts/promote_sme_feedback.py
+
+      - name: Commit promoted golden rows (if any)
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git diff --quiet output/golden_medical_qa.csv || (
+            git add output/golden_medical_qa.csv &&
+            git commit -m "chore: promote SME feedback to golden dataset [skip ci]" &&
+            git push
+          )

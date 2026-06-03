@@ -1,0 +1,15 @@
+[[PAGE:1]]
+1 INDICATIONS AND USAGE
+DRUG-A is indicated as a single agent for the first-line treatment of adult patients with locally advanced or metastatic non-small cell lung cancer (NSCLC) whose tumours have activating epidermal growth factor receptor (EGFR) mutations. Indication boundaries reflect approved EU label scope and supersede draft or supplementary indications. Use outside of EGFR-positive first-line metastatic NSCLC is not authorised under this label.
+
+[[PAGE:2]]
+2 POSOLOGY AND METHOD OF ADMINISTRATION
+The recommended dose of DRUG-A is 80 mg once daily, taken orally with or without food. Treatment should continue until disease progression or unacceptable toxicity. Dose reductions to 40 mg once daily are permitted only within approved EU label boundaries and only when clinically justified for documented toxicities. Permanent discontinuation is required for grade 3 or higher interstitial lung disease. Missed doses should not be doubled.
+
+[[PAGE:3]]
+4 CONTRAINDICATIONS
+DRUG-A is contraindicated in patients with hypersensitivity to the active substance or to any of the excipients listed in the formulation section.
+
+[[PAGE:4]]
+4.4 SPECIAL WARNINGS AND PRECAUTIONS FOR USE
+Patients should be monitored for symptoms suggestive of interstitial lung disease such as new or worsening dyspnoea, cough, and fever. Baseline and periodic assessment of hepatic function and corrected QT interval is recommended. DRUG-A may prolong the QT interval and should be used with caution in patients with risk factors for torsade de pointes. Severe cutaneous adverse reactions have been reported; treatment should be interrupted for grade 2 or higher reactions.
